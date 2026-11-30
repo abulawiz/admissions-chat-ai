@@ -1,5 +1,6 @@
 - [x] Correct the contact page using verified NSUK contact channels; remove placeholder phone and office hours.
-- [ ] Add show/hide password controls and complete reliable login and password recovery behavior.
-- [ ] Make the admin sign-in and admin-only access flow functional using the existing secure role checks.
-- [ ] Diagnose and fix the POST-UTME reminder subscription and notification flow.
+- [ ] Finish and verify show/hide password controls and login and password recovery behavior.
+- [ ] Finish the admin sign-in and secure admin-only access flow; initial admin assignment awaits the email address.
+- [ ] Fix and verify POST-UTME reminder subscription and notification delivery.
 - [ ] Confirm actual sign-in after the user provides valid credentials or resets their password; inbox access is unavailable here.
+- [ ] Update and retrain NSUK Assist with verified 2026/2027 NSUK and JAMB admission documents when the user provides them.

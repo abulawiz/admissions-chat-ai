@@ -1,0 +1,2 @@
+- Gate every admin screen and server operation with the protected `public.user_roles` table; never trust editable user metadata for administrator privileges.
+- Keep Cloud-hosted browser workflows on authenticated Lovable Cloud APIs and RLS; do not rely on Vercel `/api` routes or expose privileged credentials to the browser.

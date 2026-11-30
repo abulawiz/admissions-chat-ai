@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
 
 export default function Mailbox() {
   const [emails, setEmails] = useState<any[]>([]);
@@ -10,7 +11,9 @@ export default function Mailbox() {
   const load = async () => {
     setLoading(true);
     try {
-      const r = await fetch("/api/admin/mail-history"); const j = await r.json(); if (!r.ok) throw new Error(j.error || "Could not load emails"); setEmails(j.emails || []);
+      const { data, error } = await supabase.from("admin_emails").select("*").order("created_at", { ascending: false }).limit(200);
+      if (error) throw error;
+      setEmails(data ?? []);
     } catch (e: any) { toast.error(e.message || "Could not load emails"); }
     setLoading(false);
   };
