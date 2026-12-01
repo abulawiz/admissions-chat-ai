@@ -3,4 +3,5 @@
 - [ ] Finish the admin sign-in and secure admin-only access flow; initial admin assignment awaits the email address.
 - [ ] Fix and verify POST-UTME reminder subscription and notification delivery.
 - [ ] Confirm actual sign-in after the user provides valid credentials or resets their password; inbox access is unavailable here.
-- [ ] Update and retrain NSUK Assist with verified 2026/2027 NSUK and JAMB admission documents when the user provides them.
+- [x] Add the user-provided 2026/2027 NSUK leadership directory and reported admissions/JAMB snapshot to NSUK Assist with uncertainty and date caveats.
+- [ ] Verify current 2026/2027 admission status against an official NSUK or JAMB notice if one is provided.
