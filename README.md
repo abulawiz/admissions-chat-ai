@@ -1,6 +1,6 @@
 # Admissions Chat AI
 
-Vite + React + TypeScript admin dashboard backed by Supabase.
+Vite + React + TypeScript admin dashboard backed by Lovable Cloud/Supabase.
 
 ## Development
 
@@ -18,12 +18,8 @@ npm run build
 npm test
 ```
 
-## Admin uploads
+## Admin inbox
 
-Create a private Supabase Storage bucket named `admission-documents`. The browser upload uses the signed-in user's session and stores files under `<user-id>/`. The server fallback is limited to 10 MB and requires `SUPABASE_SERVICE_ROLE` on the server only.
+Contact form messages are stored in the `public.contact_messages` table. Anyone may submit a message, while only authenticated accounts with a `public.user_roles` row for `role = 'admin'` can read or manage it.
 
-## Admin email
-
-The admin email form calls `/api/admin/send-email`. Configure `SENDGRID_API_KEY` and `EMAIL_FROM` as server-side variables. Set `ADMIN_EMAIL` to restrict the endpoint to one administrator, or set the user's Supabase `app_metadata.role` to `admin`. Never put service-role or SendGrid credentials in a `VITE_` variable.
-
-The API routes are Vercel-style serverless functions under `api/`. If deploying elsewhere, configure equivalent routing and multipart parsing for `/api/admin/upload`.
+Apply Supabase migrations before using the inbox. Create an admin account first, then grant it the admin role through the existing Users screen or SQL with the same `user_roles` table.
