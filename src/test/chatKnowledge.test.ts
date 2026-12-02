@@ -11,4 +11,11 @@ describe("NSUK Assist reference information", () => {
     expect(KNOWLEDGE).toContain("That date has passed as of 1 December 2026");
     expect(KNOWLEDGE).toContain("do not infer whether an extension was granted");
   });
+
+  it("uses the official staff directory without claiming live access", () => {
+    expect(KNOWLEDGE).toContain("https://staff.nsuk.edu.ng/");
+    expect(KNOWLEDGE).toContain("Teaching, Senior Non-Teaching, and Junior Non-Teaching");
+    expect(KNOWLEDGE).toContain("Do not claim to have checked the live directory during a reply");
+    expect(KNOWLEDGE).toContain("preferred source for current staff directory details");
+  });
 });
